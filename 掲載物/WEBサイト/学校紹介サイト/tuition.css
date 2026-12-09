@@ -1,0 +1,499 @@
+/* ==========================================
+  1. 基本設定・リセット
+   ========================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #fff;
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  line-height: 1.6;
+  color: #333;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+a {
+  text-decoration: none;
+  color: black;
+}
+
+h2 {
+  text-align: center;
+  font-size: clamp(30px, 5vw, 50px);
+  /* 画面幅に合わせてサイズ調整 */
+  color: white;
+  background-color: #3498db;
+  padding: 30px 0;
+  margin: 60px 0 40px;
+  letter-spacing: 4px;
+  font-weight: bold;
+}
+
+ul,
+.center {
+  text-align: center;
+}
+
+li {
+  list-style-type: none;
+}
+
+ol {
+  margin: 30px 0 30px 70px;
+}
+
+/* ==========================================
+  ヘッダー・フッター
+   ========================================== */
+header {
+  text-align: left;
+  background-image: url(imges/背景画像/pas25.png);
+  padding: 10px 20px;
+}
+
+footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px 0;
+  background-color: #f8f8f8;
+}
+
+footer img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+}
+
+.department {
+  text-align: center;
+  font-size: 50px;
+  padding: 30px;
+}
+
+.content {
+  text-align: center;
+}
+
+/* ==========================================
+  画面切り替え設定
+   ========================================== */
+
+.screen {
+  display: none;
+  padding: 20px;
+}
+
+.active {
+  display: block;
+}
+
+button {
+  margin: 5px;
+}
+
+/* ==========================================
+  テーブル設定
+  ========================================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  background-color: #f0f0f0;
+}
+
+tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border: 1px solid #000;
+  padding: 8px;
+}
+
+.fee-table {
+  margin: 10px 0 20px 0;
+}
+
+.subswitch {
+  text-align: center;
+  margin-top: 30px;
+  margin-bottom: 20px;
+}
+
+.subswitch button {
+  background-color: #ffffff;
+  border: 2px solid #2ecc71;
+  color: #2ecc71;
+  font-size: 15px;
+  font-weight: bold;
+  padding: 8px 16px;
+  border-radius: 6px;
+  margin: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.subswitch button:hover {
+  background-color: #2ecc71;
+  color: white;
+}
+
+.subscreen {
+  display: none;
+  padding: 10px 0;
+  margin: 15px 0;
+  max-width: none;
+  line-height: 1.8;
+  font-size: 1em;
+  color: #333;
+}
+
+.subscreen.active {
+  display: block;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+.subsubscreen {
+  display: none;
+}
+
+.subsubscreen.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fee-table {
+  table-layout: fixed;
+  width: 800px;
+  margin: 30px auto;
+}
+
+.fee-table .item {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.fee-table .price {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.flex table {
+  display: table;
+}
+
+.flex thead {
+  display: table-header-group;
+}
+
+.flex tbody {
+  display: table-row-group;
+}
+
+.flex tr {
+  display: table-row;
+}
+
+.flex th,
+.flex td {
+  display: table-cell;
+}
+
+.fee-table caption {
+  font-weight: bold;
+  font-size: 1.2em;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+
+/* =================================================
+  アクセスセクション（PC/基本設定）
+  ================================================= */
+
+/* アクセス全体の見出し */
+/* --- 基本設定 --- */
+.access-container {
+  display: flex;
+  flex-wrap: wrap;
+  /* スマホ時に折り返す */
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* --- 左側：地図 --- */
+.map {
+  flex: 1;
+  min-width: 300px;
+  /* スマホでの最小幅 */
+}
+
+.map iframe {
+  width: 100%;
+  height: 400px;
+  border-radius: 12px;
+  border: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* --- 右側：情報 --- */
+.access-info {
+  flex: 1;
+  min-width: 300px;
+}
+
+.info-group {
+  margin-bottom: 30px;
+}
+
+.info-group h3 {
+  color: #3498db;
+  font-size: 20px;
+  border-bottom: 2px solid #3498db;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.access-info p {
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 8px 0;
+}
+
+/* --- 下部：空港ガイド --- */
+.access-guide {
+  max-width: 1200px;
+  margin: 50px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.guide-box {
+  background: #f9f9f9;
+  padding: 25px;
+  border-radius: 10px;
+  border-left: 5px solid #0055a5;
+}
+
+.guide-box h2 {
+  color: #0055a5;
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.guide-box ol {
+  padding-left: 20px;
+}
+
+.guide-box li {
+  margin-bottom: 10px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ==========================================
+  オープンキャンパス設定
+  ========================================== */
+.opencampus img {
+  margin: 30px 0;
+}
+
+.flex {
+  display: flex;
+  text-align: center;
+}
+
+/* ==========================================
+  ボタン設定
+  ========================================== */
+.menu-btn {
+  display: inline-block;
+  padding: 12px 20px;
+  margin: 8px 0;
+  font-size: 16px;
+  color: #fff;
+  background-color: #007acc;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  /* aタグ対策 */
+  text-align: center;
+}
+
+.menu-btn:hover {
+  background-color: #005fa3;
+}
+
+/* ボタンを並べる親要素（もしなければ追加、あればそのクラス名に変えてください） */
+/* ここでは便宜上、ボタンが並んでいるエリアを想定して調整します */
+
+.menu-btn,
+a.menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-width: 120px;
+  /* 少し広めに設定 */
+  padding: .7em 1em;
+  background-color: #f2f2f2;
+  color: #999;
+  font-size: .9em;
+  text-align: center;
+  cursor: pointer;
+  border: none;
+  margin: 5px 2px;
+  vertical-align: middle;
+  text-decoration: none;
+  /* リンクボタン用 */
+  transition: background-color 0.3s;
+}
+
+/* ホバー時と「アクティブ（選択中）」の状態 */
+/* JavaScriptで選択中のボタンに .is-active クラスなどを付与することを想定 */
+.menu-btn:hover,
+.menu-btn.active {
+  background-color: #1D6EA5;
+  color: #fff;
+}
+
+/* 選択中の下矢印（activeクラスがついた時） */
+.menu-btn.active::before {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 9px;
+  background-color: #1D6EA5;
+  content: '';
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  z-index: 10;
+}
+
+/* ==========================================
+  電話番号設定
+  ========================================== */
+.TEL {
+  border: #0055a5 2px solid;
+  background-color: aquamarine;
+  display: inline-block;
+  padding: 12px 20px;
+  margin: 20px 0px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background-color .2s, transform .1s, box-shadow .1s;
+  box-shadow: 0 4px 0 #0055a5;
+}
+
+/* ホバー時 */
+.TEL:hover {
+  background-color: #7fffd4;
+}
+
+/* 押した時 */
+.TEL:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #0055a5;
+}
+
+/* ==========================================
+  その他設定
+  ========================================== */
+.color {
+  background-image: url(imges/背景画像/pas25.png);
+}
+
+.flex a {
+  margin: auto 25px;
+}
+
+/* ==========================================
+  メディアクエリ
+   ========================================== */
+@media (min-width: 768px) {
+  #welcome {
+    font-size: 4em;
+  }
+
+  .image-slider {
+    height: 500px;
+  }
+
+  .department {
+    font-size: 50px;
+  }
+
+  .grid-container {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 40px;
+  }
+
+  .card-title {
+    font-size: 1rem;
+  }
+
+  .Access {
+    font-size: 50px;
+  }
+
+  .access-container {
+    flex-direction: row;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .map,
+  .access-info {
+    flex: 1;
+  }
+
+  .freecoal {
+    font-size: 70px;
+  }
+
+  .coal {
+    text-align: left;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+}

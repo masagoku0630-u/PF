@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preload" as="image" href="./img/top-view-desktop.jpg" media="(width > 768px)" fetchpriority="high">
+  <link rel="preload" as="image" href="./img/top-view-mobile.jpg" media="(max-width: 768px)" fetchpriority="high">
+  <link rel="stylesheet" href="reset.css">
+  <link rel="stylesheet" href="style.css">
+  <title>ポートフォリオサイト</title>
+</head>
+
+<body id="HOME">
+  <!-- ========================================
+      ヘッダー
+    ======================================== -->
+
+  <header class="site-header">
+
+    <div class="header-inner">
+
+
+      <!-- ロゴ -->
+
+      <a href="#" class="site-logo">
+
+        <div class="logo-mark">
+          K
+        </div>
+
+        <div class="logo-text">
+
+          <span>
+            Portfolio
+          </span>
+
+        </div>
+
+      </a>
+
+
+
+      <!-- ナビゲーション -->
+
+      <nav class="global-nav">
+
+        <a href="#HOME" class="active" aria-current="location">
+          ホーム
+        </a>
+
+        <a href="#ABOUT">
+          ABOUT
+        </a>
+
+        <a href="#WORK">
+          WORK
+        </a>
+
+        <a href="#CONTACT">
+          CONTACT
+        </a>
+
+      </nav>
+
+    </div>
+  </header>
+  <!-- ========================================
+      メインコンテンツ
+    ======================================== -->
+
+  <main class="main-content">
+
+    <!-- 画面幅に合わせてデスクトップ版・スマホ版の画像を表示 -->
+    <section class="top-view" aria-label="トップビュー"></section>
+
+    <!-- ABOUT：名前・紹介文はここで編集できます -->
+    <section class="about-section" id="ABOUT" aria-labelledby="about-title">
+      <div class="about-heading">
+        <span class="title-en">PROFILE</span>
+        <h2 id="about-title">ABOUT</h2>
+        <p>私について</p>
+      </div>
+      <div class="about-profile">
+        <div class="about-avatar" aria-hidden="true">M</div>
+        <div class="about-copy">
+          <p class="about-name-en">KOMATSU MASATAKE</p>
+          <h3>小松 正剛</h3>
+          <p class="about-description">
+          </p>
+          <p class="about-skills-label">学習した技術</p>
+          <ul class="about-fields" aria-label="使用可能技術">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>python</li>
+            <li>PHP</li>
+          </ul>
+          <ul class="about-fields" aria-label="使用可能技術">
+            <li>illustrator</li>
+            <li>Photoshop</li>
+            <li>Premiere Pro</li>
+            <li>After Effects</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+        ページタイトル
+    ======================================== -->
+
+
+    <section class="page-title" id="WORK">
+
+      <span class="title-en">
+        PRODUCT INFORMATION
+      </span>
+
+      <h1>
+        WORK
+      </h1>
+
+      <p>
+        制作物についてご紹介します。
+      </p>
+
+    </section>
+
+
+
+    <!-- ========================================
+      作品カテゴリー
+    ======================================== -->
+
+    <form class="work-filters" aria-label="作品の絞り込み">
+      <!-- 制作区分：作品カテゴリーと組み合わせて絞り込み -->
+      <p class="filter-group-label">制作区分</p>
+      <nav class="production-tabs" aria-label="制作区分">
+        <button class="production-tab active" type="button" data-production="all" aria-pressed="true">すべて</button>
+        <button class="production-tab" type="button" data-production="classwork" aria-pressed="false">授業課題</button>
+        <button class="production-tab" type="button" data-production="personal" aria-pressed="false">自主制作</button>
+      </nav>
+      <p class="filter-group-label" id="work-category-label" aria-live="polite">作品の種類</p>
+      <nav class="category-tabs" aria-labelledby="work-category-label">
+
+        <button class="category-tab active" type="button">
+          すべて
+        </button>
+
+
+        <button class="category-tab" type="button">
+          WEBサイト作品
+        </button>
+
+
+        <button class="category-tab" type="button">
+          デザイン作品
+        </button>
+
+        <button class="category-tab" type="button">
+          動画作品
+        </button>
+
+      </nav>
+      <div class="filter-actions">
+        <button class="filter-apply" type="submit">この条件で絞り込み</button>
+        <button class="filter-reset" type="reset">条件をリセット</button>
+      </div>
+    </form>
+
+    <!-- ========================================
+      作品一覧
+    ======================================== -->
+
+    <section class="product-section">
+
+
+      <!-- 作品一覧タイトル -->
+
+      <div class="section-heading">
+
+        <div class="section-title">
+
+          <h2>
+            作品一覧
+          </h2>
+
+          <span>
+            全0件
+          </span>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- ========================================
+        作品カード一覧
+      ======================================== -->
+      <!-- data-production：授業課題は classwork、自主制作は personal。未分類は空欄。 -->
+      <div class="product-grid">
+        <!-- ====================================
+  　　　　WEBサイト作品
+　　　　　==================================== -->
+
+        <article class="product-card web" data-production="classwork">
+
+          <a href="./掲載物/WEBサイト/学校紹介サイト/index.html" class="product-link" target="_blank" rel="noopener noreferrer">
+
+            <div class="product-image">
+              <img class="school-icon" src="./掲載物/掲載物のロゴ/東京医療秘書歯科衛生&IT専門学校アイコン.png" alt="作品名" loading="lazy" decoding="async">
+            </div>
+
+            <div class="product-type">
+              WEBサイト作品
+            </div>
+
+            <div class="product-info">
+
+              <h3>
+                在籍校の紹介サイト
+              </h3>
+
+              <div class="release-date">
+                2025年制作(1年生)
+              </div>
+
+              <p class="price">
+                使用技術<br>
+                <strong>
+                  HTML / CSS / JavaScript
+                </strong>
+              </p>
+
+            </div>
+
+          </a>
+
+        </article>
+
+        <article class="product-card web" data-production="classwork">
+
+          <a href="./掲載物/WEBサイト/デザインスキル応用/index.html" class="product-link" target="_blank" rel="noopener noreferrer">
+
+            <div class="product-image">
+              <img src="./掲載物/掲載物のロゴ/logo.png" alt="作品名" loading="lazy" decoding="async">
+            </div>
+
+            <div class="product-type">
+              WEBサイト作品
+            </div>
+
+            <div class="product-info">
+
+              <h3>
+                カフェのサイト
+              </h3>
+
+              <div class="release-date">
+                2026年制作(2年生)
+              </div>
+
+              <p class="price">
+                使用技術<br>
+                <strong>
+                  HTML / CSS / JavaScript
+                </strong>
+              </p>
+
+            </div>
+
+          </a>
+
+        </article>
+
+
+        <!-- ====================================
+    デザイン作品
+  ==================================== -->
+
+        <article class="product-card design" data-production="classwork">
+
+          <a href="" class="product-link" target="_blank" rel="noopener noreferrer">
+
+            <div class="product-image">
+              <img src="./img/texture98A2443_TP_V.webp" alt="作品名" loading="lazy" decoding="async">
+            </div>
+
+            <div class="product-type">
+              デザイン作品
+            </div>
+
+            <div class="product-info">
+
+              <h3>
+                作品名
+              </h3>
+
+              <div class="release-date">
+                2026年制作
+              </div>
+
+              <p class="price">
+                使用ソフト<br>
+                <strong>
+                  Photoshop
+                </strong>
+              </p>
+
+            </div>
+
+          </a>
+
+        </article>
+
+
+        <!-- ====================================
+    　　　動画作品
+  　　　==================================== -->
+
+        <article class="product-card video" data-production="classwork">
+
+          <a href="" class="product-link" target="_blank" rel="noopener noreferrer">
+
+            <div class="product-image">
+              <img src="./img/texture98A2443_TP_V.webp" alt="作品名" loading="lazy" decoding="async">
+            </div>
+
+            <div class="product-type">
+              動画作品
+            </div>
+
+            <div class="product-info">
+
+              <h3>
+                作品名
+              </h3>
+
+              <div class="release-date">
+                2026年制作
+              </div>
+
+              <p class="price">
+                使用ソフト<br>
+                <strong>
+                  Premiere Pro
+                </strong>
+              </p>
+
+            </div>
+
+          </a>
+
+        </article>
+
+        <article class="product-card web" data-production="personal">
+
+          <a href="./掲載物/WEBサイト/カードゲーム紹介サイト/top.html" class="product-link" target="_blank" rel="noopener noreferrer">
+
+            <div class="product-image">
+              <span class="work-placeholder">クリックして確認</span>
+            </div>
+
+            <div class="product-type">
+              WEBサイト作品
+            </div>
+
+            <div class="product-info">
+
+              <h3>カードゲームのサイト</h3>
+
+              <div class="release-date">2026年(2年生)</div>
+
+              <p class="price">
+                使用技術<br>
+                <strong>
+                  HTML / CSS / JavaScript / JSON
+                </strong>
+              </p>
+            </div>
+
+          </a>
+
+        </article>
+
+        <article class="product-card design" data-production="personal">
+
+          <a href="./img/texture98A2443_TP_V.webp" class="product-link" target="_blank" rel="noopener noreferrer">
+
+            <div class="product-image">
+              <span class="work-placeholder">クリックして確認</span>
+            </div>
+
+            <div class="product-type">
+              デザイン作品
+            </div>
+
+            <div class="product-info">
+
+              <h3>デザイン表示のサンプル</h3>
+
+              <div class="release-date">動作確認用</div>
+
+              <p class="price">クリックして動作を確認できます。</p>
+
+            </div>
+
+          </a>
+
+        </article>
+
+        <article class="product-card video" data-production="personal">
+
+          <a href="./samples/sample-video.mp4" class="product-link" target="_blank" rel="noopener noreferrer">
+
+            <div class="product-image">
+              <span class="work-placeholder">クリックして確認</span>
+            </div>
+
+            <div class="product-type">
+              動画作品
+            </div>
+
+            <div class="product-info">
+
+              <h3>動画再生のサンプル</h3>
+
+              <div class="release-date">動作確認用</div>
+
+              <p class="price">クリックして動作を確認できます。</p>
+
+            </div>
+
+          </a>
+
+        </article>
+      </div>
+
+    </section>
+
+
+
+    <!-- ========================================
+      ページネーション
+    ======================================== -->
+
+
+
+
+    <section class="contact-section" id="CONTACT" aria-labelledby="contact-title">
+      <div class="contact-heading">
+        <span class="title-en">GET IN TOUCH</span>
+        <h2 id="contact-title">CONTACT</h2>
+        <p>お問い合わせ</p>
+      </div>
+      <div class="contact-panel">
+        <p class="contact-message">ご連絡はこちらから</p>
+        <p class="contact-description">必要事項をご入力ください。</p>
+        <!-- 送信先・サーバー接続は後で設定。現時点では送信しません。 -->
+        <!-- Formspree の Integration に表示されるフォームURLを設定する。 -->
+        <form class="contact-form" method="post" data-endpoint="" aria-describedby="contact-send-note">
+          <div class="contact-form-field">
+            <label for="contact-name">お名前 <span class="contact-required">必須</span></label>
+            <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="100" placeholder="お名前"
+              required>
+          </div>
+          <div class="contact-form-field">
+            <label for="contact-email">返信先メールアドレス <span class="contact-required">必須</span></label>
+            <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254"
+              placeholder="example@example.com" required>
+          </div>
+          <div class="contact-form-field">
+            <label for="contact-subject">件名</label>
+            <input id="contact-subject" name="subject" type="text" maxlength="150" placeholder="お問い合わせの件名">
+          </div>
+          <div class="contact-form-field">
+            <label for="contact-message">お問い合わせ内容 <span class="contact-required">必須</span></label>
+            <textarea id="contact-message" name="message" rows="6" maxlength="5000" placeholder="お問い合わせ内容をご入力ください。"
+              required></textarea>
+          </div>
+          <p class="contact-send-note" id="contact-send-note" role="status">現在、送信フォームはご利用いただけません。</p>
+          <button class="contact-submit" type="submit" disabled>送信する</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+
+
+  <!-- ========================================
+      フッター
+    ======================================== -->
+
+  <footer class="site-footer">
+  </footer>
+
+  <!-- ========================================
+    JavaScript
+  ======================================== -->
+
+  <!-- WEBはhrefにリンク先、デザイン・動画はhrefに作品ファイルを設定 -->
+  <div class="bubble-transition" aria-hidden="true"></div>
+  <dialog class="work-preview" aria-labelledby="work-preview-title">
+    <div class="work-preview-header">
+      <h2 id="work-preview-title"></h2>
+      <button class="work-preview-close" type="button" aria-label="作品のプレビューを閉じる">×</button>
+    </div>
+    <div class="work-preview-content"></div>
+  </dialog>
+  <a class="work-next-section" href="#CONTACT" hidden>次のsectionに移動する <span aria-hidden="true">↓</span></a>
+  <script src="script.js"></script>
+
+</body>
+
+
+</html>

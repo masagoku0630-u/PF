@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>コンパクト時間割（1-9限）</title>
+  <style>
+    /* --- 全体レイアウト --- */
+    body { font-family: sans-serif; background: #f0f2f5; padding: 10px; margin: 0; }
+    
+    /* コンテナをさらにスリムに (最大幅を800pxに制限) */
+    .schedule-container { 
+      max-width: 800px; margin: 0 auto 20px auto; 
+      background: #fff; padding: 10px; border-radius: 8px; 
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1); 
+    }
+
+    /* --- 切り替えスイッチ（さらに小さく） --- */
+    .header-group { display: flex; margin-bottom: 10px; border-bottom: 1px solid #ddd; }
+    .schedule-header { 
+      flex: 1; text-align: center; cursor: pointer; padding: 8px 0; 
+      margin: 0; font-size: 0.9rem; transition: 0.2s;
+    }
+    .schedule-header.active { border-bottom: 3px solid #007bff; color: #007bff; font-weight: bold; }
+    .schedule-header.inactive { color: #aaa; background: #f9f9f9; }
+
+    /* --- コンパクトテーブル --- */
+    .table-wrapper { width: 100%; overflow-x: auto; }
+    table.schedule { 
+      width: 100%; min-width: 500px; border-collapse: collapse; table-layout: fixed; 
+    }
+    table.schedule th, table.schedule td { 
+      border: 1px solid #ddd; padding: 4px 2px; text-align: center; 
+      font-size: 0.75rem; /* 文字を小さく */
+    }
+    table.schedule th { background: #f2f2f2; height: 30px; }
+    .col-time { width: 60px; background: #fafafa; font-weight: bold; }
+    
+    /* 1コマの高さを最小限に設定 */
+    table.schedule td { height: 40px; word-break: break-all; vertical-align: middle; }
+    
+    .rest-time { background-color: #fcfcfc; color: #999; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <div class="schedule-container">
+    <div class="header-group">
+      <h2 class="schedule-header active" onclick="toggleSemester(this, 'zenki')">前期</h2>
+      <h2 class="schedule-header inactive" onclick="toggleSemester(this, 'kouki')">後期</h2>
+    </div>
+
+    <div class="schedule-data zenki-data">
+      <div class="table-wrapper">
+        <table class="schedule">
+          <thead>
+            <tr><th class="col-time">時限</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="col-time">1限</td><td></td><td>WEB制作B1</td><td></td><td></td><td></td></tr>
+            <tr><td class="col-time">2限</td><td>グラフA1</td><td>WEB制作B1</td><td>未来デⅠ</td><td></td><td>グラフC1</td></tr>
+            <tr><td class="col-time">3限</td><td>グラフA1</td><td>社基Ⅰ</td><td>アルゴⅠ</td><td>PC基礎A</td><td>グラフC1</td></tr>
+            <tr class="rest-time"><td class="col-time">4限</td><td>昼休み</td><td>プレゼンⅠ</td><td>アルゴⅠ</td><td>PC基礎A</td><td>昼休み</td></tr>
+            <tr class="rest-time"><td class="col-time">5限</td><td>WEB制作A1</td><td>昼休み</td><td>昼休み</td><td>昼休み</td><td>WEBデ1</td></tr>
+            <tr><td class="col-time">6限</td><td>WEB制作A1</td><td>資格Ⅰ</td><td>DBⅠ</td><td>マーケ1</td><td>グラフB1</td></tr>
+            <tr><td class="col-time">7限</td><td></td><td>資格Ⅰ</td><td>DBⅠ</td><td>WEB制作C1</td><td>グラフB1</td></tr>
+            <tr><td class="col-time">8限</td><td></td><td>資格Ⅰ</td><td></td><td>WEB制作C1</td><td>キャリアⅠ</td></tr>
+            <tr><td class="col-time">9限</td><td></td><td>資格Ⅰ</td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="schedule-data kouki-data hidden">
+      <div class="table-wrapper">
+        <table class="schedule">
+          <thead>
+            <tr><th class="col-time">時限</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="col-time">1限</td><td>資格Ⅱ</td><td>未来デⅡ</td><td></td><td>マーケⅡ</td><td>グラフBⅡ</td></tr>
+            <tr><td class="col-time">2限</td><td>資格Ⅱ</td><td>キャリアⅡ</td><td>WEB制作CⅡ</td><td>アルゴⅡ</td><td>グラフBⅡ</td></tr>
+            <tr><td class="col-time">3限</td><td>資格Ⅱ</td><td>社基Ⅱ</td><td>WEB制作CⅡ</td><td>アルゴⅡ</td><td>グラフCⅡ</td></tr>
+            <tr><td class="col-time">4限</td><td>資格Ⅱ</td><td>プレゼンⅡ</td><td>昼休</td><td>昼休</td><td>グラフCⅡ</td></tr>
+            <tr class="rest-time"><td class="col-time">5限</td><td>昼休</td><td>昼休</td><td>HR</td><td>PC基礎B</td><td></td></tr>
+            <tr><td class="col-time">6限</td><td>グラフAⅡ</td><td>WEB制作BⅡ</td><td>WEBデⅡ</td><td>PC基礎B</td><td></td></tr>
+            <tr><td class="col-time">7限</td><td>グラフAⅡ</td><td>WEB制作BⅡ</td><td></td><td>DBⅡ</td><td></td></tr>
+            <tr><td class="col-time">8限</td><td>WEB制作AⅡ</td><td></td><td></td><td>DBⅡ</td><td></td></tr>
+            <tr><td class="col-time">9限</td><td>WEB制作AⅡ</td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleSemester(element, semester) {
+      const container = element.closest('.schedule-container');
+      const zenkiDiv = container.querySelector('.zenki-data');
+      const koukiDiv = container.querySelector('.kouki-data');
+      const headers = container.querySelectorAll('.schedule-header');
+
+      if (semester === 'zenki') {
+        zenkiDiv.classList.remove('hidden');
+        koukiDiv.classList.add('hidden');
+        headers[0].classList.add('active'); headers[0].classList.remove('inactive');
+        headers[1].classList.remove('active'); headers[1].classList.add('inactive');
+      } else {
+        zenkiDiv.classList.add('hidden');
+        koukiDiv.classList.remove('hidden');
+        headers[1].classList.add('active'); headers[1].classList.remove('inactive');
+        headers[0].classList.remove('active'); headers[0].classList.add('inactive');
+      }
+    }
+  </script>
+</body>
+</html>

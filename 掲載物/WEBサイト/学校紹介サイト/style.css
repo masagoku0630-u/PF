@@ -1,0 +1,517 @@
+/* ==========================================
+  1. 基本設定・リセット
+   ========================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 横揺れを根本から止める */
+html,
+body {
+  overflow-x: hidden;
+  width: 100%;
+  position: relative;
+}
+
+body {
+  background-color: #fff;
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  line-height: 1.6;
+  color: #333;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+a {
+  text-decoration: none;
+  color: black;
+}
+
+h2 {
+  text-align: center;
+  font-size: clamp(30px, 5vw, 50px);
+  color: white;
+  background-color: #3498db;
+  padding: 30px 0;
+  margin: 60px 0 40px;
+  letter-spacing: 4px;
+  font-weight: bold;
+  width: 100%;
+  /* はみ出し防止 */
+}
+
+/* ==========================================
+  文字アニメーション (#welcome)
+   ========================================== */
+#welcome {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.8rem;
+  text-align: center;
+  white-space: nowrap;
+  z-index: 100;
+  width: 100%;
+}
+
+.letter {
+  opacity: 0;
+  display: inline-block;
+  animation: fadeIn 0.5s forwards;
+  margin: 0 2px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+  ヘッダー・フッター
+   ========================================== */
+header {
+  text-align: left;
+  background-image: url(imges/背景画像/pas25.png);
+  padding: 10px 20px;
+  display: none;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  display: none;
+}
+
+/* ==========================================
+  メインコンテンツ (#Main)
+   ========================================== */
+#Main {
+  display: none;
+  width: 100%;
+  overflow-x: hidden;
+  /* メイン内での溢れをカット */
+}
+
+.image-slider {
+  position: relative;
+  width: 100%;
+  max-width: 1300px;
+  height: 250px;
+  margin: 0 auto;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.image-slider img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+.department {
+  text-align: center;
+  font-size: 24px;
+  padding: 20px 10px;
+}
+
+/* ------------------------------------------
+  学科紹介カード（スマホ3列設定）
+   ------------------------------------------ */
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  max-width: 100%;
+  /* 1200pxから100%に変更してはみ出し防止 */
+  margin: 0 auto;
+  background-color: green;
+  padding: 10px;
+  box-sizing: border-box;
+  /* パディングを幅に含める */
+}
+
+.card {
+  width: 100%;
+  aspect-ratio: 1 / 1.2;
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card img {
+  width: 100%;
+  height: 55%;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 4px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.card-title {
+  font-size: 0.7rem;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+/* =================================================
+  アクセスセクション（PC/基本設定）
+  ================================================= */
+.access-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.map {
+  flex: 1;
+  min-width: 300px;
+}
+
+.map iframe {
+  width: 100%;
+  height: 400px;
+  border-radius: 12px;
+  border: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.access-info {
+  flex: 1;
+  min-width: 300px;
+}
+
+.info-group {
+  margin-bottom: 30px;
+}
+
+.info-group h3 {
+  color: #3498db;
+  font-size: 20px;
+  border-bottom: 2px solid #3498db;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.access-info p {
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 8px 0;
+}
+
+.access-guide {
+  max-width: 1200px;
+  margin: 50px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.guide-box {
+  background: #f9f9f9;
+  padding: 25px;
+  border-radius: 10px;
+  border-left: 5px solid #0055a5;
+}
+
+.guide-box h2 {
+  color: #0055a5;
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.guide-box ol {
+  padding-left: 20px;
+}
+
+.guide-box li {
+  margin-bottom: 10px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ==========================================
+  オープンキャンパス設定
+  ========================================== */
+.opencampus img {
+  margin: 30px 0;
+}
+
+.flex,
+.flex-opencampus,
+.flex-SNS {
+  display: flex;
+  text-align: center;
+  max-width: 100%;
+  /* はみ出し防止 */
+}
+
+/* ==========================================
+  電話番号設定
+  ========================================== */
+.TEL {
+  border: #0055a5 2px solid;
+  background-color: aquamarine;
+  display: inline-block;
+  padding: 12px 20px;
+  margin: 20px 0px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background-color .2s, transform .1s, box-shadow .1s;
+  box-shadow: 0 4px 0 #0055a5;
+}
+
+.TEL:hover {
+  background-color: #7fffd4;
+}
+
+.TEL:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #0055a5;
+}
+
+/* ==========================================
+  その他設定
+  ========================================== */
+.color {
+  background-image: url(imges/背景画像/pas25.png);
+  width: 100%;
+}
+
+.flex a,
+.flex-opencampus a,
+.flex-SNS a {
+  margin: 10px 25px;
+}
+
+/* ==========================================
+  6. メディアクエリ (PC向け：768px以上)
+   ========================================== */
+@media (min-width: 768px) {
+  #welcome {
+    font-size: 4em;
+  }
+
+  .image-slider {
+    height: 800px;
+  }
+
+  .department {
+    font-size: 50px;
+  }
+
+  .grid-container {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 40px;
+  }
+
+  .card-title {
+    font-size: 1rem;
+  }
+
+  .Access {
+    font-size: 50px;
+  }
+
+  .access-container {
+    flex-direction: row;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .map,
+  .access-info {
+    flex: 1;
+  }
+
+  .freecoal {
+    font-size: 70px;
+  }
+
+  .coal {
+    text-align: left;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+}
+
+/* ==========================================
+  【追記】レスポンシブ補完（スマホ向け：767px以下）
+   ========================================== */
+@media (max-width: 767px) {
+
+  /* 揺れ防止を徹底強化 */
+  html,
+  body {
+    overflow-x: hidden !important;
+    width: 100% !important;
+    position: relative;
+  }
+
+  /* アクセスの縦並び */
+  .access-container {
+    flex-direction: column;
+    padding: 0 10px;
+    width: 100%;
+  }
+
+  .map,
+  .access-info {
+    width: 100% !important;
+    min-width: 0;
+  }
+
+  /* ガイドの縦並び */
+  .access-guide {
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+
+  /* フリーコールのサイズ調整 */
+  .freecoal {
+    font-size: clamp(20px, 8vw, 40px);
+  }
+
+  /* オープンキャンパス等の基本折り返し */
+  .flex,
+  .flex-opencampus {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .flex-opencampus a {
+    margin: 10px !important;
+  }
+
+  /* --- オープンキャンパスの調整 --- */
+  .flex-opencampus {
+    width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .flex-opencampus .opencampus {
+    width: 100% !important;
+  }
+
+  .flex-opencampus a {
+    margin: 0 !important;
+    width: 100% !important;
+    display: block !important;
+  }
+
+  .flex-opencampus img {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 0 20px 0 !important;
+    border-radius: 0 !important;
+  }
+
+  /* ------------------------------------------
+    SNSアイコンの特殊配置（3個・2個）
+    ------------------------------------------ */
+  .flex-SNS {
+    display: grid !important;
+    grid-template-columns: repeat(6, 1fr) !important;
+    gap: 20px 0 !important;
+    padding: 20px 0 !important;
+    justify-items: center !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .flex-SNS a {
+    margin: 0 !important;
+    grid-column: span 2 !important;
+    display: flex !important;
+    justify-content: center !important;
+    width: 100% !important;
+  }
+
+  .flex-SNS a:nth-child(4) {
+    grid-column: 2 / span 2 !important;
+  }
+
+  .flex-SNS a:nth-child(5) {
+    grid-column: 4 / span 2 !important;
+  }
+
+  .flex-SNS a img {
+    width: 90px !important;
+    /*ここでSNSアイコンの大きさを変える。*/
+    height: 90px !important;
+    /*上のpxと同じにしないと大きさがおかしなことになる。*/
+    object-fit: contain !important;
+  }
+}
+/* トップページの開始演出。JavaScriptが使えない場合も本文は表示する */
+header, footer, #Main { display: block; }
+#welcome { display: none; }
+html.school-intro { overflow: hidden; }
+.school-intro header, .school-intro footer, .school-intro #Main { display: none; }
+.school-intro #welcome {
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  position: fixed; inset: 0; width: 100%; height: 100dvh;
+  transform: none; padding: 24px; box-sizing: border-box;
+  background: #fff; font-size: clamp(16px, 4vw, 32px); pointer-events: auto;
+}
+#intro-skip {
+  position: absolute; right: max(24px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  padding: 10px 24px; border: 1px solid #3498db; border-radius: 24px;
+  background: #fff; color: #246a99; font: inherit; font-size: 15px; cursor: pointer;
+}
+#intro-skip:hover { background: #edf7ff; }
+#intro-skip:focus-visible { outline: 3px solid #3498db; outline-offset: 4px; }
+@media (max-width: 767px) {
+  .grid-container { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .card-title { font-size: 14px; line-height: 1.5; }
+  .card-content { padding: 10px 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .school-intro #welcome { display: none; }
+  .school-intro header, .school-intro footer, .school-intro #Main { display: block; }
+  .slide { transition: none; }
+}

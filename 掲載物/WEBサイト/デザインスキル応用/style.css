@@ -1,0 +1,485 @@
+/* =========================================
+   全体
+========================================= */
+
+body {
+  background-color: #0A1B3A;
+}
+
+main {
+  min-height: 200px;
+}
+
+footer {
+  min-height: 100px;
+}
+
+
+/* =========================================
+   ヘッダー
+========================================= */
+
+.header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: white;
+  min-height: 80px;
+}
+
+.header h1 {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  margin: 0;
+  font-size: 24px;
+}
+
+.header .select {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.select a {
+  color: white;
+  font-size: 18px;
+  text-decoration: none;
+}
+
+
+/* =========================================
+   キャッチコピー
+========================================= */
+
+.catch {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  text-align: center;
+  width: 90%;
+}
+
+.catch .title {
+  font-size: 80px;
+}
+
+.catch .sub {
+  white-space: nowrap;
+  font-size: 20px;
+}
+
+/* =========================================
+   メイン
+========================================= */
+
+.top-message {
+  align-items: center;
+  text-align: center;
+  border-radius: 100px;
+  margin: 100px auto;
+}
+
+.heading {
+  margin: 100px auto;
+}
+
+.wrap {
+  perspective: 800px;
+}
+
+.menu {
+  font-size: 110px;
+  color: white;
+  font-weight: 900;
+  letter-spacing: 5px;
+  display: inline-block;
+  transform-origin: left center;
+  transform: rotateY(70deg);
+  margin: 50px 0 200px 0px;
+}
+
+
+/* =========================================
+   メニュー
+========================================= */
+
+.image-container {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.image-container img {
+  width: 300px;
+  height: auto;
+  display: block;
+}
+
+.food {
+  color: white;
+  font-size: 20px;
+}
+
+.price {
+  color: white;
+  font-size: 15px;
+  margin-top: 10px;
+}
+
+
+/* =========================================
+   店舗詳細
+========================================= */
+
+.shop-status {
+  width: 300px;
+  margin: 50px auto;
+  padding: 20px;
+  text-align: center;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-family: sans-serif;
+}
+
+#status {
+  font-size: 32px;
+  font-weight: bold;
+  margin: 20px 0;
+}
+
+.open {
+  color: #28a745;
+}
+
+.closed {
+  color: #dc3545;
+}
+
+#hours {
+  color: #666;
+}
+
+.new-image-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.new-image-container img {
+  height: 200px;
+  /* 高さを統一 */
+  width: auto;
+  /* 横幅は自動調整 */
+}
+
+.new-image-container img {
+  width: 45%;
+  max-height: 180px;
+  object-fit: contain;
+}
+
+.store {
+  margin-left: 200px;
+  width: 80%;
+}
+
+/* =========================================
+   SNS
+========================================= */
+
+.image-container4 {
+  display: flex;
+  justify-content: center;
+  gap: 100px;
+}
+
+.image-container4 img {
+  width: 100px;
+  height: auto;
+}
+
+
+/* =========================================
+   フッター
+========================================= */
+
+.footer-logo {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+footer .select {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+footer .select a {
+  color: white;
+  text-decoration: none;
+  font-size: 50px;
+}
+
+
+/* =========================================
+   炎エフェクト
+========================================= */
+
+#fire-container {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.fire-curtain {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 24% 105%, #f3d7ff 0%, #c46bfd 28%, transparent 68%),
+    radial-gradient(ellipse at 79% 112%, #e5a6ff 0%, #a855f7 32%, transparent 70%),
+    linear-gradient(#7132ad, #a855f7 50%, #481b78);
+}
+
+.fire-curtain::before,
+.fire-curtain::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 calc(100% - 2px);
+  background-repeat: repeat-x;
+}
+
+.fire-curtain::before {
+  height: 46%;
+  background-image:
+    radial-gradient(ellipse 49% 96% at 45% 100%, #7132ad 0 48%, #a855f7 68%, #be77fd66 88%, transparent 100%);
+  background-size: clamp(112px, 24vw, 420px) 100%;
+}
+
+.fire-curtain::after {
+  height: 32%;
+  background-image:
+    radial-gradient(ellipse 49% 96% at 58% 100%, #7132ad 0 48%, #c47afd 69%, #e7b1ff55 88%, transparent 100%);
+  background-size: clamp(92px, 18vw, 300px) 100%;
+  background-position-x: 32px;
+}
+
+
+/* =========================================
+   ポップアップ
+========================================= */
+
+.popup {
+  position: fixed;
+  inset: 0;
+  display: none;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 20px;
+}
+
+.popup.active {
+  display: flex;
+}
+
+.popup-content {
+  width: 500px;
+  max-width: 90%;
+  border-radius: 15px;
+  padding: 30px;
+  text-align: center;
+  position: relative;
+}
+
+.popup-content img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  color: white;
+  font-size: 35px;
+  cursor: pointer;
+}
+
+.card {
+  display: inline-block;
+  background: rgba(20, 20, 35, 0.9);
+  color: white;
+  padding: 20px;
+  border-radius: 15px;
+  margin-top: 20px;
+  border: 1px solid #9b5de5;
+  box-shadow: 0 0 20px rgba(155, 93, 229, 0.5);
+}
+
+
+/* =========================================
+   レスポンシブ
+========================================= */
+
+@media (max-width:600px) {
+
+  .header h1 img {
+    width: 120px;
+  }
+
+  .select a {
+    font-size: 14px;
+  }
+
+  .catch .title {
+    font-size: 40px;
+  }
+
+  .catch .sub {
+    font-size: 12px;
+  }
+
+  .menu {
+    font-size: 50px;
+    margin: 50px 0 100px 0px;
+    transform: rotateY(50deg);
+    /*ここの数値で傾きを変える。マイナスだと左が奥プラスがと右が奥*/
+    /* ← プラスに変更 */
+  }
+
+  /* 1段目（2個並び） */
+  .image-container {
+    display: flex;
+    justify-content: flex-start;
+    gap: 30px;
+    margin: 30px 0;
+    padding-left: 15px;
+  }
+
+  /* 商品画像 */
+  .image-container img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  /* 商品名 */
+  .food {
+    width: 210px;
+    text-align: center;
+    font-size: 14px;
+  }
+
+  /* 値段 */
+  .price {
+    text-align: center;
+    font-size: 13px;
+  }
+
+
+  .menu-list {
+    width: fit-content;
+    margin: 0 auto;
+  }
+
+  .image-container {
+    display: flex;
+    justify-content: flex-start;
+    gap: 30px;
+    margin-bottom: 30px;
+  }
+
+  .image-container4 {
+    gap: 30px;
+    /* アイコン同士の間隔 */
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .image-container4 img {
+    width: 100px;
+    height: auto;
+  }
+
+  .store {
+    width: 80%;
+    margin-left: 50px;
+  }
+
+  .shop-status {
+    width: 90%;
+  }
+
+  footer .select {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 40px;
+    /* 縦 横 */
+    justify-items: center;
+    align-items: center;
+    width: fit-content;
+    margin: 30px auto;
+    padding: 0;
+  }
+
+  footer .select a {
+    font-size: 20px;
+    text-decoration: none;
+    color: white;
+  }
+}
+/* 情報を読みやすい角度・余白へ */
+.menu { transform: rotateY(15deg); font-size: clamp(38px, 6vw, 76px); margin: 24px 0 40px; }
+.heading { margin: 64px auto; padding: 0 20px; }
+.store { display: block; width: min(90%, 1000px); margin: 0 auto; }
+.catch .sub { white-space: normal; line-height: 1.8; }
+.popup-open { display: block; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.popup-open:focus-visible, .close:focus-visible { outline: 3px solid #d6afff; outline-offset: 5px; }
+dialog.popup {
+  inset: 0; margin: auto; width: min(560px, calc(100% - 32px));
+  max-width: none; max-height: calc(100dvh - 32px);
+  padding: 0; border: 0; background: transparent; color: white;
+  overflow: auto; box-sizing: border-box;
+}
+dialog.popup[open] { display: block; }
+dialog.popup::backdrop { background: rgba(3, 8, 24, .8); }
+dialog.popup .popup-content { width: 100%; max-width: none; padding: 28px 16px 16px; box-sizing: border-box; }
+dialog.popup .card { display: block; margin-top: 0; }
+dialog.popup .card h3 { margin: 18px 0 12px; line-height: 1.6; }
+dialog.popup .card p { line-height: 1.8; }
+dialog.popup .close {
+  top: 2px; right: 4px; z-index: 1; width: 44px; height: 44px;
+  border: 0; border-radius: 50%; background: #201333; color: white;
+}
+@media (max-width: 600px) {
+  .header { min-height: 360px; background: #0a1b3a; }
+  .header > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .header h1 { top: 12px; left: 12px; }
+  .header .select { top: 84px; left: 12px; right: 12px; justify-content: center; flex-wrap: wrap; }
+  .catch { top: 62%; }
+  .heading { margin: 44px auto; padding: 0 16px; }
+  .menu { transform: rotateY(10deg); margin: 20px 0 28px; }
+  .menu-list { width: 100%; }
+  .image-container { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin: 24px 0; padding: 0; }
+  .image-container > div { min-width: 0; }
+  .popup-open { margin: 0 auto; }
+  .image-container img { width: min(72vw, 300px); height: auto; aspect-ratio: 1; }
+  .food { width: auto; margin: 12px auto 0; line-height: 1.7; }
+  .menu-list > br { display: none; }
+  .store { width: 100%; margin: 0 auto; }
+  .shop-status { width: 100%; max-width: 360px; box-sizing: border-box; }
+}

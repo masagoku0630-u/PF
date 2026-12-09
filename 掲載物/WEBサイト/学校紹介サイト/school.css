@@ -1,0 +1,1184 @@
+/* ==========================================
+  1. 基本設定・リセット
+   ========================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #fff;
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  line-height: 1.6;
+  color: #333;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+a {
+  text-decoration: none;
+  color: black;
+}
+
+button {
+  font-family: "Noto Sans JP", sans-serif;
+  outline: none;
+}
+
+.content {
+  text-align: center;
+}
+
+h2 {
+  text-align: center;
+  font-size: clamp(30px, 5vw, 50px);
+  /* 画面幅に合わせてサイズ調整 */
+  color: white;
+  background-color: #3498db;
+  padding: 30px 0;
+  margin: 60px 0 40px;
+  letter-spacing: 4px;
+  font-weight: bold;
+}
+
+/* ==========================================
+  ヘッダー・フッター
+   ========================================== */
+header {
+  text-align: left;
+  background-image: url(imges/背景画像/pas25.png);
+  padding: 10px 20px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+}
+
+/* =================================================
+  アクセスセクション（PC/基本設定）
+  ================================================= */
+
+/* アクセス全体の見出し */
+/* --- 基本設定 --- */
+.access-container {
+  display: flex;
+  flex-wrap: wrap;
+  /* スマホ時に折り返す */
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* --- 左側：地図 --- */
+.map {
+  flex: 1;
+  min-width: 300px;
+  /* スマホでの最小幅 */
+}
+
+.map iframe {
+  width: 100%;
+  height: 400px;
+  border-radius: 12px;
+  border: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* --- 右側：情報 --- */
+.access-info {
+  flex: 1;
+  min-width: 300px;
+}
+
+.info-group {
+  margin-bottom: 30px;
+}
+
+.info-group h3 {
+  color: #3498db;
+  font-size: 20px;
+  border-bottom: 2px solid #3498db;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.access-info p {
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 8px 0;
+}
+
+/* --- 下部：空港ガイド --- */
+.access-guide {
+  max-width: 1200px;
+  margin: 50px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.guide-box {
+  background: #f9f9f9;
+  padding: 25px;
+  border-radius: 10px;
+  border-left: 5px solid #0055a5;
+}
+
+.guide-box h2 {
+  color: #0055a5;
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.guide-box ol {
+  padding-left: 20px;
+}
+
+.guide-box li {
+  margin-bottom: 10px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ==========================================
+  カード設定
+  ========================================== */
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+  background-image: url(imges/背景画像/黒板.jpg);
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.card {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.card img {
+  width: 100%;
+  height: 60%;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 10px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.card-title {
+  font-size: 1em;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.card-description {
+  font-size: 0.85em;
+  color: black;
+}
+
+/* ==========================================
+  スライド設定
+  ========================================== */
+.image-slider {
+  position: relative;
+  width: 100%;
+  max-width: 1300px;
+  height: 500px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.image-slider img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+/* ==========================================
+  オープンキャンパス設定
+  ========================================== */
+.opencampus img {
+  margin: 30px 0;
+}
+
+.flex {
+  display: flex;
+  text-align: center;
+}
+
+/* ==========================================
+  メイン画面設定
+  ========================================== */
+.screen {
+  display: none;
+  padding: 20px;
+}
+
+.active {
+  display: block;
+}
+
+.switching,
+.switching2 {
+  background-color: green;
+  padding: 50px;
+  text-align: center;
+}
+
+.switching button,
+.switching2 button {
+  font-size: 16px;
+  font-weight: bold;
+  padding: 10px 20px;
+  border-radius: 8px;
+  margin: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 50px;
+  margin-bottom: 30px;
+}
+
+.picture {
+  text-align: center;
+  display: block;
+  margin: 0 auto;
+  max-width: 700px;
+  width: 90%;
+  border-radius: 12px;
+}
+
+
+/* 1. 医療事務&くすり（赤系） */
+.btn-med-drug {
+  border-color: #f5b2b2 !important;
+  color: #f5b2b2 !important;
+}
+
+.btn-med-drug:hover {
+  background-color: #f5b2b2 !important;
+  color: white !important;
+}
+
+/* 2. 医療事務 */
+.btn-med-admin {
+  border-color: #fcc419 !important;
+  color: #fcc419 !important;
+}
+
+.btn-med-admin:hover {
+  background-color: #fcc419 !important;
+  color: white !important;
+}
+
+/* 3. 医療保育（オレンジ系） */
+.btn-childcare {
+  border-color: #b8d200 !important;
+  color: #b8d200 !important;
+}
+
+.btn-childcare:hover {
+  background-color: #b8d200 !important;
+  color: white !important;
+}
+
+/* 4. 歯科衛生士（緑系） */
+.btn-dental {
+  border-color: #000080 !important;
+  color: #000080 !important;
+}
+
+.btn-dental:hover {
+  background-color: #000080 !important;
+  color: white !important;
+}
+
+/* 5. WEB・IT（青系） */
+.btn-it {
+  border-color: #74c0fc !important;
+  color: #74c0fc !important;
+}
+
+.btn-it:hover {
+  background-color: #74c0fc !important;
+  color: white !important;
+}
+
+/* 6. 国際ビジネス（紫系） */
+.btn-business {
+  border-color: #63e6be !important;
+  color: #63e6be !important;
+}
+
+.btn-business:hover {
+  background-color: #63e6be !important;
+  color: white !important;
+}
+
+
+/* ==========================================
+  サブ画面切り替え設定
+  ========================================== */
+.subswitch {
+  text-align: center;
+  margin-top: 30px;
+  margin-bottom: 20px;
+}
+
+.subswitch button {
+  background-color: #ffffff;
+  border: 2px solid #2ecc71;
+  color: #2ecc71;
+  font-size: 15px;
+  font-weight: bold;
+  padding: 8px 16px;
+  border-radius: 6px;
+  margin: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.subswitch button:hover {
+  background-color: #2ecc71;
+  color: white;
+}
+
+.subscreen {
+  display: none;
+  padding: 10px 0;
+  margin: 15px 0;
+  max-width: none;
+  line-height: 1.8;
+  font-size: 1em;
+  color: #333;
+}
+
+.subscreen.active {
+  display: block;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+.subsubscreen {
+  display: none;
+}
+
+.subsubscreen.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+
+/* ==========================================
+  学科ごとの説明背景設定
+  ========================================== */
+.MM,
+/* 医療事務＆くすり総合科*/
+.MA
+
+/*くすりアドバイザー科*/
+  {
+  background-image: url(imges/背景画像/くすり\(緑\).jpg);
+}
+
+.MS
+
+/*医療秘書科*/
+  {
+  background-image: url(imges/背景画像/animal51.png);
+}
+
+.MJ
+
+/*診療情報管理士科*/
+  {
+  background-image: url();
+}
+
+.MO
+
+/*医療事務科*/
+  {
+  background-image: url();
+}
+
+.MK
+
+/*医療保育科*/
+  {
+  background-image: url();
+}
+
+.OH
+
+/*歯科衛生士科*/
+  {
+  background-image: url();
+}
+
+.WI
+
+/*WEBデザイン・IT科*/
+  {
+  background-image: url(imges/WEBデザインITプログラミング科/WI科背景.jpg);
+}
+
+.KB
+
+/*国際ビジネス科*/
+  {
+  background-image: url();
+}
+
+/* ==========================================
+  学科ごとのデザインボタン設定
+  ========================================== */
+
+/* 1. 医療秘書・医師事務 */
+.sub-secretariat {
+  border-color: #F64A8A !important;
+  color: #F64A8A !important;
+}
+
+.sub-secretariat:hover {
+  background-color: #F64A8A !important;
+  color: white !important;
+}
+
+/* 2. 診療情報管理士 */
+.sub-himan {
+  border-color: #000080 !important;
+  color: #000080 !important;
+}
+
+.sub-himan:hover {
+  border-color: #000080 !important;
+  color: white !important;
+}
+
+/* 3. くすりアドバイザー */
+.sub-kusuri {
+  border-color: #008800 !important;
+  color: #008800 !important;
+}
+
+.sub-kusuri:hover {
+  background-color: #008800 !important;
+  color: white !important;
+}
+
+/* コース内のサブサブボタン設定 */
+.subsubswitch {
+  text-align: center;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+/* 医療秘書・医師事務コース */
+.subsubswitch-ishijimu .ishijimu-btn {
+  background-color: #ffffff;
+  border: 2px solid #9b59b6;
+  color: #9b59b6;
+  font-weight: bold;
+  padding: 6px 14px;
+  border-radius: 6px;
+  margin: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.subsubswitch-ishijimu .ishijimu-btn:hover {
+  background-color: #9b59b6;
+  color: white;
+}
+
+li,
+.job,
+.qualification,
+.curriculum,
+.courseselection,
+.point1,
+.point2,
+.point3,
+.point4,
+.point5,
+.point6 {
+  margin: 20px 0;
+}
+
+.courseselection {
+  text-align: center;
+  background-color: #27ae60;
+}
+
+.example {
+  background-color: #3498db;
+}
+
+.point0 {
+  background-color: yellow;
+}
+
+.sikak {
+  background-color: red;
+}
+
+.sigot {
+  background-color: #e67e22;
+}
+
+.courseselection,
+.example,
+.point0,
+.sikak,
+.sigot {
+  padding: 25px 10px;
+}
+
+
+.three-column-list {
+  display: flex;
+  flex-wrap: wrap;
+  /* 折り返し */
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.three-column-list li {
+  width: 33.33%;
+  /* 3列にする */
+  box-sizing: border-box;
+  padding: 5px 0;
+}
+
+.three-column-list {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+}
+
+.three-column-list li {
+  width: 33.33%;
+  padding: 8px;
+  cursor: pointer;
+}
+
+/* ==========================================
+  ポップアップ設定
+  ========================================== */
+
+.three-column-list {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+}
+
+.three-column-list li {
+  width: 33.33%;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.popup {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  padding: 50px;
+  border: 1px solid #333;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+  z-index: 9999;
+  max-height: 80vh;
+  overflow-y: auto;
+  max-width: 900px;
+}
+
+/* active 状態で表示する */
+.popup.active {
+  display: block;
+}
+
+/* 閉じるボタン用 */
+.popup-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+
+
+/* --- 共通デザイン（黒ボーダー付きボタン） --- */
+li[data-popup] {
+  display: inline-block;
+  padding: 8px 14px;
+  color: #fff;
+  border-radius: 6px;
+  margin: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  border: 2px solid #000;
+  /* 黒ボーダー */
+}
+
+li[data-popup]:hover {
+  opacity: 0.85;
+}
+
+/* コンテナをさらにスリムに (最大幅を800pxに制限) */
+.schedule-container {
+  max-width: 800px;
+  margin: 0 auto 20px auto;
+  background: #fff;
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* --- 切り替えスイッチ（さらに小さく） --- */
+.header-group {
+  display: flex;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.schedule-header {
+  flex: 1;
+  text-align: center;
+  cursor: pointer;
+  padding: 8px 0;
+  margin: 0;
+  font-size: 0.9rem;
+  transition: 0.2s;
+}
+
+.schedule-header.active {
+  border-bottom: 3px solid #007bff;
+  color: #007bff;
+  font-weight: bold;
+}
+
+.schedule-header.inactive {
+  color: #aaa;
+  background: #f9f9f9;
+}
+
+/* --- コンパクトテーブル --- */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table.schedule {
+  width: 100%;
+  min-width: 500px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+table.schedule th,
+table.schedule td {
+  border: 1px solid #ddd;
+  padding: 4px 2px;
+  text-align: center;
+  font-size: 0.75rem;
+  /* 文字を小さく */
+}
+
+table.schedule th {
+  background: #f2f2f2;
+  height: 30px;
+}
+
+.col-time {
+  width: 60px;
+  background: #fafafa;
+  font-weight: bold;
+}
+
+/* 1コマの高さを最小限に設定 */
+table.schedule td {
+  height: 40px;
+  word-break: break-all;
+  vertical-align: middle;
+}
+
+
+.hidden {
+  display: none;
+}
+
+/* ==========================================
+  電話番号設定
+  ========================================== */
+.TEL {
+  border: #0055a5 2px solid;
+  background-color: aquamarine;
+  display: inline-block;
+  padding: 12px 20px;
+  margin: 20px 0px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background-color .2s, transform .1s, box-shadow .1s;
+  box-shadow: 0 4px 0 #0055a5;
+}
+
+/* ホバー時 */
+.TEL:hover {
+  background-color: #7fffd4;
+}
+
+/* 押した時 */
+.TEL:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #0055a5;
+}
+/* ==========================================
+  動かない時間割の設定
+  ========================================== */
+/* 親要素の設定 */
+.schedule-container.is-locked {
+  position: relative;
+  overflow: hidden;
+  /* クリックを完全に無視させる（JSが発動しなくなります） */
+  pointer-events: none; 
+  /* 見た目も少し「無効」っぽくする場合 */
+  opacity: 0.7;
+}
+
+/* NODATEの斜め文字 */
+.is-locked .nodate-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-25deg);
+  
+  font-size: 80px;
+  font-weight: bold;
+  color: rgba(255, 0, 0, 0.3); /* 少し目立つように赤っぽく透かしてもOK */
+  white-space: nowrap;
+  z-index: 100; /* 一番上に重ねる */
+  
+  /* 背景に長方形の枠をつけたい場合 */
+  border: 8px solid rgba(255, 0, 0, 0.3);
+  padding: 10px 40px;
+  border-radius: 10px;
+}
+
+/* ==========================================
+  その他設定
+  ========================================== */
+.department {
+  text-align: center;
+  font-size: 50px;
+  padding: 30px;
+}
+
+.color {
+  background-image: url(imges/背景画像/pas25.png);
+}
+
+/*spanのクラス*/
+.red {
+  color: red;
+}
+
+.flex a {
+  margin: auto 25px;
+}
+
+
+/* ==========================================
+  ポップアップボタンカラー設定
+  ========================================== */
+/*医療事務&くすり総合科*/
+li[data-popup="popup1"],
+li[data-popup="popup2"],
+li[data-popup="popup3"],
+li[data-popup="popup4"],
+li[data-popup="popup5"],
+li[data-popup="popup6"],
+li[data-popup="popup7"],
+li[data-popup="popup8"],
+li[data-popup="popup9"],
+li[data-popup="popup10"],
+li[data-popup="popup11"],
+li[data-popup="popup12"],
+li[data-popup="popup13"],
+li[data-popup="popup14"],
+li[data-popup="popup15"],
+li[data-popup="popup16"],
+li[data-popup="popup17"],
+li[data-popup="popup18"],
+li[data-popup="popup19"],
+li[data-popup="popup20"],
+li[data-popup="popup21"] {
+  background: pink;
+  color: black;
+}
+
+/*医療秘書専攻*/
+li[data-popup="popup22"],
+li[data-popup="popup23"],
+li[data-popup="popup24"],
+li[data-popup="popup25"],
+li[data-popup="popup26"] {
+  background: hsl(42, 70%, 55%);
+}
+
+/*美容医療専攻*/
+li[data-popup="popup27"],
+li[data-popup="popup28"],
+li[data-popup="popup29"],
+li[data-popup="popup30"],
+li[data-popup="popup31"] {
+  background: hsl(52, 70%, 55%);
+}
+
+/*小児看護専攻*/
+li[data-popup="popup32"],
+li[data-popup="popup33"],
+li[data-popup="popup34"],
+li[data-popup="popup35"] {
+  background: hsl(62, 70%, 55%);
+}
+
+/*診療情報管理士コース*/
+li[data-popup="popup36"],
+li[data-popup="popup37"],
+li[data-popup="popup38"],
+li[data-popup="popup39"],
+li[data-popup="popup40"],
+li[data-popup="popup41"],
+li[data-popup="popup42"],
+li[data-popup="popup43"],
+li[data-popup="popup44"],
+li[data-popup="popup45"],
+li[data-popup="popup46"],
+li[data-popup="popup47"],
+li[data-popup="popup48"],
+li[data-popup="popup49"],
+li[data-popup="popup50"],
+li[data-popup="popup51"],
+li[data-popup="popup52"],
+li[data-popup="popup53"],
+li[data-popup="popup54"] {
+  background: hsl(70, 70%, 55%);
+}
+
+/*くすりアドバイザーコース*/
+li[data-popup="popup55"],
+li[data-popup="popup56"],
+li[data-popup="popup57"],
+li[data-popup="popup58"],
+li[data-popup="popup59"],
+li[data-popup="popup60"],
+li[data-popup="popup61"],
+li[data-popup="popup62"],
+li[data-popup="popup63"],
+li[data-popup="popup64"],
+li[data-popup="popup65"],
+li[data-popup="popup66"],
+li[data-popup="popup67"],
+li[data-popup="popup68"],
+li[data-popup="popup69"],
+li[data-popup="popup70"],
+li[data-popup="popup71"] {
+  background: hsl(108, 70%, 55%);
+}
+
+/*医療事務科*/
+li[data-popup="popup72"],
+li[data-popup="popup73"],
+li[data-popup="popup74"],
+li[data-popup="popup75"],
+li[data-popup="popup76"],
+li[data-popup="popup77"],
+li[data-popup="popup78"],
+li[data-popup="popup79"],
+li[data-popup="popup80"],
+li[data-popup="popup81"],
+li[data-popup="popup82"],
+li[data-popup="popup83"],
+li[data-popup="popup84"],
+li[data-popup="popup85"],
+li[data-popup="popup86"],
+li[data-popup="popup87"],
+li[data-popup="popup88"] {
+  background: hsl(142, 70%, 55%);
+}
+
+/*医療保育科*/
+li[data-popup="popup89"],
+li[data-popup="popup90"],
+li[data-popup="popup91"],
+li[data-popup="popup92"],
+li[data-popup="popup93"],
+li[data-popup="popup94"],
+li[data-popup="popup95"],
+li[data-popup="popup96"],
+li[data-popup="popup97"],
+li[data-popup="popup98"],
+li[data-popup="popup99"],
+li[data-popup="popup100"],
+li[data-popup="popup101"],
+li[data-popup="popup102"],
+li[data-popup="popup103"],
+li[data-popup="popup104"],
+li[data-popup="popup105"],
+li[data-popup="popup106"],
+li[data-popup="popup107"] {
+  background: hsl(176, 70%, 55%);
+}
+
+/*歯科衛生士科*/
+li[data-popup="popup108"],
+li[data-popup="popup109"],
+li[data-popup="popup110"],
+li[data-popup="popup111"],
+li[data-popup="popup112"],
+li[data-popup="popup113"],
+li[data-popup="popup114"],
+li[data-popup="popup115"] {
+  background: hsl(214, 70%, 55%);
+}
+
+/*WEBデザイン・ITプログラミング科*/
+li[data-popup="popup116"],
+li[data-popup="popup117"],
+li[data-popup="popup118"],
+li[data-popup="popup119"],
+li[data-popup="popup120"],
+li[data-popup="popup121"],
+li[data-popup="popup122"],
+li[data-popup="popup123"],
+li[data-popup="popup124"],
+li[data-popup="popup125"],
+li[data-popup="popup126"],
+li[data-popup="popup127"],
+li[data-popup="popup128"] {
+  background: hsl(230, 70%, 55%);
+}
+
+/*国際ビジネス科*/
+li[data-popup="popup129"],
+li[data-popup="popup130"],
+li[data-popup="popup131"],
+li[data-popup="popup132"],
+li[data-popup="popup133"],
+li[data-popup="popup134"],
+li[data-popup="popup135"],
+li[data-popup="popup136"],
+li[data-popup="popup137"],
+li[data-popup="popup138"],
+li[data-popup="popup139"],
+li[data-popup="popup140"],
+li[data-popup="popup141"],
+li[data-popup="popup142"],
+li[data-popup="popup143"],
+li[data-popup="popup144"],
+li[data-popup="popup145"],
+li[data-popup="popup146"],
+li[data-popup="popup147"],
+li[data-popup="popup148"] {
+  background: hsl(256, 70%, 55%);
+}
+
+/* ==========================================
+  メディアクエリ (PC向け：768px以上)
+   ========================================== */
+@media (min-width: 768px) {
+  #welcome {
+    font-size: 4em;
+  }
+
+  .image-slider {
+    height: 800px;
+  }
+
+  .department {
+    font-size: 50px;
+  }
+
+  /* PC版：4列に戻す、またはお好みの列数に */
+  .grid-container {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 40px;
+  }
+
+  .card-title {
+    font-size: 1rem;
+  }
+
+  .Access {
+    font-size: 50px;
+  }
+
+  .access-container {
+    flex-direction: row;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .map,
+  .access-info {
+    flex: 1;
+  }
+
+  .freecoal {
+    font-size: 70px;
+  }
+
+  .coal {
+    text-align: left;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+}
+/* 職業・資格の説明を読むためのポップアップ */
+dialog.popup {
+  position: fixed; inset: 0; transform: none; margin: auto;
+  width: min(760px, calc(100% - 32px)); max-width: none;
+  max-height: calc(100dvh - 40px); padding: 0;
+  box-sizing: border-box; border: 1px solid #dbe4ec; border-radius: 18px;
+  background: #fff; color: #273746; text-align: left;
+  font-size: 16px; line-height: 1.9; overflow-y: auto;
+  box-shadow: 0 18px 70px rgba(12,35,55,.25);
+  overscroll-behavior: contain; scrollbar-gutter: stable;
+}
+dialog.popup[open] { display: block; }
+dialog.popup::backdrop { background: rgba(12,26,41,.65); }
+dialog.popup .popup-heading {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 16px; padding: 20px 28px; background: #fff;
+  border-bottom: 1px solid #e2eaf0;
+}
+dialog.popup h5 {
+  margin: 0; padding: 0; background: none; border: 0;
+  color: #205d87; font-size: 22px; line-height: 1.5; font-weight: 700;
+}
+dialog.popup .popup-close {
+  position: static; flex: 0 0 40px; width: 40px; height: 40px;
+  display: grid; place-items: center; padding: 0;
+  border: 1px solid #d9e5ee; border-radius: 50%;
+  background: #f2f7fb; color: #244d6c; font-size: 28px; line-height: 1;
+}
+dialog.popup .popup-body { padding: 24px 32px 32px; overflow-wrap: anywhere; }
+dialog.popup .popup-body p { margin: 0 0 22px; font-size: 16px; line-height: 1.9; color: #273746; }
+dialog.popup h6 {
+  margin: 24px 0 14px; padding: 10px 14px;
+  border-left: 4px solid #3498db; background: #eef6fc;
+  font-size: 17px; font-weight: 700; line-height: 1.6; color: #205d87;
+}
+dialog.popup .popup-body ul, dialog.popup .popup-body ol {
+  display: block; width: auto; margin: 0 0 24px; padding-left: 24px;
+  list-style-position: outside;
+}
+dialog.popup .popup-body li {
+  display: list-item; width: auto; margin: 0 0 12px; padding: 0 0 0 4px;
+  border: 0; background: transparent; color: #273746;
+  font-size: 16px; line-height: 1.8; text-align: left; cursor: auto;
+}
+dialog.popup .popup-body a {
+  display: inline-block; margin: 8px 0; padding: 10px 18px;
+  border: 1px solid #bdd9ed; border-radius: 8px;
+  background: #edf6fc; color: #145d91; font-size: 15px; font-weight: 700;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+dialog.popup .popup-close:focus-visible, li[data-popup]:focus-visible {
+  outline: 3px solid #3498db; outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  dialog.popup { width: calc(100% - 24px); max-height: calc(100dvh - 24px); border-radius: 14px; }
+  dialog.popup .popup-heading { padding: 16px; gap: 10px; }
+  dialog.popup h5 { font-size: 19px; }
+  dialog.popup .popup-body { padding: 20px 18px 24px; }
+}
+
+/* 共通資格を取得できる他学科を説明の末尾に表示 */
+dialog.popup .shared-qualification { margin-top: 28px; padding-top: 4px; border-top: 1px solid #e2eaf0; }
+dialog.popup .shared-qualification ul { list-style-type: disc; }
+dialog.popup .shared-qualification .shared-qualification-note {
+  margin-bottom: 0; color: #586879; font-size: 13px; line-height: 1.7;
+}
+dialog.popup .shared-department-link {
+  display: inline-block; padding: 6px 2px; border: 0; background: transparent;
+  color: #145d91; font: inherit; text-align: left; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 4px;
+}
+dialog.popup .shared-department-link:hover { color: #0b3e65; }
+dialog.popup .shared-department-link:focus-visible {
+  outline: 3px solid #3498db; outline-offset: 3px; border-radius: 3px;
+}
