@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>デュエル・マスターズ デッキ作成</title>
+  <link rel="stylesheet" href="../../reset.css">
+  <link rel="stylesheet" href="../header.css">
+  <link rel="stylesheet" href="DM-Deck.css">
+<script src="../../card-catalog.js"></script>  <link rel="stylesheet" href="../../../../../portfolio-return.css">
+</head>
+
+<body class="deck-top">
+  <header class="site-header">
+    <div class="header-inner">
+      <a target="_blank" rel="noopener noreferrer" href="../DM-top.html" class="site-logo"><span
+          class="logo-mark">D</span><span class="logo-text">DUEL MASTERS<small>CARD DATABASE</small></span></a>
+      <span class="portfolio-notice">ポートフォリオのみで使用</span>
+      <nav class="global-nav"><a target="_blank" rel="noopener noreferrer" href="../DM-top.html">ホーム</a><a
+          target="_blank" rel="noopener noreferrer" href="../DM商品別フォルダ/DM-goods-top.html">商品情報</a><a target="_blank"
+          rel="noopener noreferrer" href="../DMカードリスト/DM-list.html">カードリスト</a><a target="_blank"
+          rel="noopener noreferrer" href="../DM-rule.html">ルール紹介</a><a target="_blank" rel="noopener noreferrer"
+          class="active" href="DM-Deck-top.html">デッキ作成</a>  <a class="portfolio-return" href="../../../../../top.html">ポートフォリオのトップへ戻る</a>
+      </nav>
+      <button class="menu-button" type="button" aria-label="メニュー">☰</button>
+    </div>
+  </header>
+  <main class="dm-top">
+    <h1>デュエル・マスターズ デッキ作成</h1>
+    <p>レギュレーションを選んで、新しいデッキを作成してください。</p>
+    <div class="format-selection">
+      <a class="new-deck" href="DM-Deck-menu.html?format=original" target="_blank"
+        rel="noopener noreferrer"><strong>オリジナル</strong><span>メインデッキのみで作成</span></a>
+      <a class="new-deck" href="DM-Deck-menu.html?format=advance" target="_blank"
+        rel="noopener noreferrer"><strong>アドバンス</strong><span>超次元・超GRなども使用して作成</span></a>
+    </div>
+    <section>
+      <h2>保存したデッキ</h2>
+      <p>保存用JSONを自動で読み込みます。デッキを選ぶと内容を確認できます。確認画面から再編集できます。</p>
+      <details>
+        <summary>別のJSONから取り込む</summary><input id="importDeckJson" type="file" accept=".json,application/json">
+      </details>
+      <p id="deckJsonStatus" role="status"></p>
+      <div class="saved-filters"><label>レギュレーション <select id="savedFormat"><option value="">すべて</option><option value="original">オリジナル</option><option value="advance">アドバンス</option></select></label><label>文明 <select id="savedCiv"><option value="">すべて</option><option>火</option><option>水</option><option>自然</option><option>光</option><option>闇</option><option>ゼロ</option></select></label></div><div id="savedDeckList"></div>
+    </section>
+    <section><h2>再現デッキ</h2><p id="recipeStatus" role="status"></p><div id="recipeList"></div></section>
+  </main>
+  <script src="DM-Deck-rules.js"></script>
+  <script src="DM-Deck-store.js"></script>
+  <script src="DM-Recipe-store.js"></script><script src="DM-Deck-recipes.js"></script>
+  <script src="../DMカードリスト/DM-card-sort.js"></script><script src="DM-Deck-top.js"></script>
+<script src="../header.js"></script>
+  <script src="../../../../../portfolio-return.js" defer></script>
+</body>
+
+</html>

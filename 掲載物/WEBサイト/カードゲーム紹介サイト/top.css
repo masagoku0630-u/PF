@@ -1,0 +1,102 @@
+@charset "UTF-8";
+
+/* --- ページ全体（body）の設定 --- */
+body {
+  font-family: sans-serif;
+  padding: 40px 20px;
+  margin: 0;
+  text-align: center;
+
+  /* 初期状態のページ全体の背景画像 */
+  background-image: url('default-bg.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  /* 背景が滑らかに切り替わるアニメーション */
+  transition: background-image 0.5s ease-in-out;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+h1 {
+  font-size: 24px;
+  margin-bottom: 40px;
+  color: #333;
+  background-color: rgba(255, 255, 255, 0.8);
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 8px;
+}
+
+/* --- 画像を横並びにするコンテナ --- */
+.image-container {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* --- 各ロゴリンクのスタイル（PC版の基本設定） --- */
+.image-link {
+  width: calc(50% - 8px);
+  /* 2枚がキレイに並ぶ幅 */
+  display: block;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+
+.image-link:hover {
+  transform: scale(1.03);
+  /* カーソルを乗せたときに少し拡大する演出 */
+}
+
+.image-link img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* --- PC版：カーソルが乗ったときの背景画像切り替え --- */
+body:has(#vanguard-link:hover) {
+  background-image: url('img/惑星クレイ.webp');
+}
+
+body:has(#duelmasters-link:hover) {
+  background-image: url('デュエル・マスターズ/DM商品別フォルダ/その他画像/fankit01.webp');
+}
+
+
+/* ==========================================
+   スマホ版（画面幅600px以下）の個別設定
+   ========================================== */
+@media (max-width: 600px) {
+  body {
+    padding: 20px 10px;
+  }
+
+  h1 {
+    font-size: 18px;
+    margin-bottom: 20px;
+  }
+
+  /* スマホでは画像を横並びではなく「縦並び（幅100%）」にする */
+  .image-link {
+    width: 100%;
+  }
+
+  /* スマホ版でのホバー時背景の切り替え */
+  body:has(#vanguard-link:hover) {
+    background-image: url('img/惑星クレイ.webp');
+  }
+
+  body:has(#duelmasters-link:hover) {
+    background-image: url('デュエル・マスターズ/DM商品別フォルダ/その他画像/img01.webp');
+  }
+}

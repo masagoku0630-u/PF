@@ -1,0 +1,12 @@
+{
+  "default": {
+    "background": "",
+    "actors": [],
+    "lines": [{"speaker": "対戦相手", "text": "準備はいい？ ファイトを始めよう！"}],
+    "win": {"lines": [{"speaker": "対戦相手", "text": "いいファイトだったね！ また対戦しよう。"}]},
+    "lose": {"lines": [{"speaker": "対戦相手", "text": "もう一度挑戦する？"}]},
+    "retry": "その調子！ もう一度始めよう。",
+    "leave": "また挑戦してね！"
+  },
+  "decks": {}
+}

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>デュエル・マスターズ カード検索</title>
+
+  <link rel="stylesheet" href="../../reset.css">
+  <link rel="stylesheet" href="../header.css">
+  <link rel="stylesheet" href="search.css">
+<script src="../../card-catalog.js"></script>  <link rel="stylesheet" href="../../../../../portfolio-return.css">
+</head>
+
+
+<body>
+
+  <header class="site-header"><div class="header-inner">
+    <a target="_blank" rel="noopener noreferrer" href="../DM-top.html" class="site-logo"><span class="logo-mark">D</span><span class="logo-text">DUEL MASTERS<small>CARD DATABASE</small></span></a>
+    <span class="portfolio-notice">ポートフォリオのみで使用</span>
+      <nav class="global-nav"><a target="_blank" rel="noopener noreferrer" href="../DM-top.html">ホーム</a><a target="_blank" rel="noopener noreferrer" href="../DM商品別フォルダ/DM-goods-top.html">商品情報</a><a target="_blank" rel="noopener noreferrer" class="active" href="DM-list.html">カードリスト</a><a target="_blank" rel="noopener noreferrer" href="../DM-rule.html">ルール紹介</a><a target="_blank" rel="noopener noreferrer" href="../DMデッキ作成/DM-Deck-top.html">デッキ作成</a>  <a class="portfolio-return" href="../../../../../top.html">ポートフォリオのトップへ戻る</a>
+      </nav><button class="menu-button" type="button" aria-label="メニュー">☰</button>
+  </div></header>
+
+
+  <!-- ========================================
+    ページタイトル
+  ======================================== -->
+
+  <h1>
+    デュエル・マスターズ カード検索
+  </h1>
+
+
+  <!-- ========================================
+    検索エリア
+  ======================================== -->
+
+  <div class="search-area">
+    <div class="search-item">
+      <label for="packFilter">収録弾・商品</label>
+      <select id="packFilter"><option value="">すべての弾・商品</option></select>
+    </div>
+
+
+    <!-- ========================================
+      キーワード検索
+    ======================================== -->
+
+    <div class="search-item">
+
+      <label for="keyword">
+        キーワード検索
+      </label>
+
+      <input type="text" id="keyword" placeholder="カード番号・効果テキストなど">
+
+    </div>
+
+
+    <!-- ========================================
+      コスト
+    ======================================== -->
+
+    <div class="search-item">
+
+      <label for="cost">
+        コスト
+      </label>
+
+      <input type="text" id="cost" placeholder="例：5">
+
+    </div>
+
+
+    <!-- ========================================
+      パワー
+    ======================================== -->
+
+    <div class="search-item">
+
+      <label for="power">
+        パワー
+      </label>
+
+      <input type="text" id="power" placeholder="例：6000">
+
+    </div>
+
+
+    <!-- ========================================
+      レアリティ
+    ======================================== -->
+
+    <div class="search-item">
+
+      <p class="search-title">
+        レアリティ
+      </p>
+
+      <div class="button-group" id="rarityButtons">
+
+        <button type="button" class="filter-button" data-value="レアリティなし">
+          レアリティなし
+        </button>
+
+        <button type="button" class="filter-button" data-value="C">
+          C
+        </button>
+
+        <button type="button" class="filter-button" data-value="U">
+          U
+        </button>
+
+        <button type="button" class="filter-button" data-value="R">
+          R
+        </button>
+
+        <button type="button" class="filter-button" data-value="VR">
+          VR
+        </button>
+
+        <button type="button" class="filter-button" data-value="SR">
+          SR
+        </button>
+
+        <button type="button" class="filter-button" data-value="OR">
+          OR
+        </button>
+
+        <button type="button" class="filter-button" data-value="SPR">
+          SPR
+        </button>
+
+        <button type="button" class="filter-button" data-value="DMR">
+          DMR
+        </button>
+
+        <button type="button" class="filter-button" data-value="KGM">
+          KGM
+        </button>
+
+        <button type="button" class="filter-button" data-value="MAS">
+          MAS
+        </button>
+
+        <button type="button" class="filter-button" data-value="DSR">
+          DSR
+        </button>
+
+        <button type="button" class="filter-button" data-value="LEG">
+          LEG
+        </button>
+
+        <button type="button" class="filter-button" data-value="WVC">
+          WVC
+        </button>
+
+        <button type="button" class="filter-button" data-value="VIC">
+          VIC
+        </button>
+
+        <button type="button" class="filter-button" data-value="MSZ">
+          MSZ
+        </button>
+
+        <button type="button" class="filter-button" data-value="MHZ">
+          MHZ
+        </button>
+
+        <button type="button" class="filter-button" data-value="MDS">
+          MDS
+        </button>
+
+        <button type="button" class="filter-button" data-value="MDG">
+          MDG
+        </button>
+
+        <button type="button" class="filter-button" data-value="FFL">
+          FFL
+        </button>
+
+        <button type="button" class="filter-button" data-value="MSS">
+          MSS
+        </button>
+
+        <button type="button" class="filter-button" data-value="DG">
+          DG
+        </button>
+
+        <button type="button" class="filter-button" data-value="KDR">
+          KDR
+        </button>
+
+        <button type="button" class="filter-button" data-value="KGR">
+          KGR
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- ========================================
+      文明
+    ======================================== -->
+
+    <div class="search-item">
+
+      <p class="search-title">
+        文明
+      </p>
+
+      <fieldset class="civilization-match-mode" aria-describedby="civilizationMatchHelp">
+        <legend>文明の一致条件</legend>
+        <label><input type="radio" name="civilizationMatchMode" value="all" checked> すべてを含む</label>
+        <label><input type="radio" name="civilizationMatchMode" value="any"> いずれかを含む</label>
+      </fieldset>
+      <p id="civilizationMatchHelp" class="civilization-match-help">「すべてを含む」は選んだ文明と完全一致。「いずれかを含む」は選んだ文明が1つでもあるカードを表示します。文明を選ばない場合は絞り込みません。</p>
+
+      <div class="button-group" id="civilizationButtons">
+
+        <button type="button" class="filter-button" data-value="火">
+          火
+        </button>
+
+        <button type="button" class="filter-button" data-value="水">
+          水
+        </button>
+
+        <button type="button" class="filter-button" data-value="自然">
+          自然
+        </button>
+
+        <button type="button" class="filter-button" data-value="光">
+          光
+        </button>
+
+        <button type="button" class="filter-button" data-value="闇">
+          闇
+        </button>
+
+        <button type="button" class="filter-button" data-value="ゼロ">
+          ゼロ
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- ========================================
+      注意書き
+    ======================================== -->
+
+    <p>
+      ※キーワード検索で結果が出ない場合、数字や記号が含まれている際は半角/全角をお試しください。
+    </p>
+
+
+    <!-- ========================================
+      検索ボタン
+    ======================================== -->
+
+    <div class="search-buttons">
+
+      <button type="button" id="searchButton">
+        この条件で検索
+      </button>
+
+      <button type="button" id="resetButton">
+        条件をリセット
+      </button>
+
+    </div>
+
+
+  </div>
+
+
+  <!-- ========================================
+    検索結果
+  ======================================== -->
+
+  <div id="cardList">
+    <!-- JavaScriptでカードを表示 -->
+  </div>
+
+
+  <!-- ========================================
+      カード詳細ポップアップ (モーダル)
+  ======================================== -->
+
+  <div id="cardModal" class="modal" style="display: none;">
+
+    <div class="modal-content">
+
+      <span id="closeModal" class="close-button">&times;</span>
+
+      <div class="modal-body">
+
+        <div class="modal-image-container">
+
+          <img id="modalImage" src="" alt="カード画像">
+
+        </div>
+
+
+        <div class="modal-info">
+
+          <h2 id="modalName"></h2>
+
+          <p>
+            <strong>カード番号:</strong>
+            <span id="modalCardId"></span>
+          </p>
+
+          <p><strong>収録パック:</strong> <span id="modalPack"></span></p>
+          <p><strong>カードの種類:</strong> <span id="modalCardType"></span></p>
+
+          <p>
+            <strong>コスト:</strong>
+            <span id="modalCost"></span>
+          </p>
+
+          <p>
+            <strong>パワー:</strong>
+            <span id="modalPower"></span>
+          </p>
+
+          <p>
+            <strong>文明:</strong>
+            <span id="modalCivilization"></span>
+          </p>
+
+          <p>
+            <strong>種族:</strong>
+            <span id="modalRace"></span>
+          </p>
+
+          <p>
+            <strong>レアリティ:</strong>
+            <span id="modalRarity"></span>
+          </p>
+
+          <p>
+            <strong>効果テキスト:</strong>
+          </p>
+
+          <p id="modalEffect" class="modal-effect-text"></p>
+
+          <section id="modalSideBSection" class="modal-side-b" hidden>
+            <h3>B面</h3>
+            <p id="modalSideB"></p>
+          </section>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <button id="backToTopButton" class="back-to-top" type="button" aria-label="ページの先頭へ戻る">↑</button>
+
+
+  <!-- ========================================
+    JavaScript
+  ======================================== -->
+
+  <!--
+    ポップアップのHTMLを読み込んだ後に
+    JavaScriptを読み込む
+  -->
+
+  <script src="DM-relations.js"></script><script src="search.js"></script>
+
+
+  <script src="../header.js"></script>
+  <script src="../../../../../portfolio-return.js" defer></script>
+</body>
+
+</html>
